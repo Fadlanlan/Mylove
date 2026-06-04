@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Floating Memories</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:italic,wght@0,400;0,700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #fff5f5;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- HALAMAN PENYAMBUT (UNTUK TRIGGER AUTOPLAY MUSIK) --- */
+        #welcome-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #fff5f5;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease, visibility 0.8s;
+        }
+
+        .welcome-btn {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            background: white;
+            color: #8e735b;
+            border: 2px solid #ffe4e1;
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 182, 193, 0.4);
+            transition: transform 0.3s;
+        }
+
+        .welcome-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Latar Belakang Hati Melayang */
+        #bg-hearts {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .bg-heart {
+            position: absolute;
+            color: rgba(255, 107, 107, 0.3);
+            animation: floatUp linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) scale(0.5) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.5) rotate(360deg); opacity: 0; }
+        }
+
+        /* Kotak Puisi di Tengah */
+        .poem-card {
+            position: relative;
+            width: 85%;
+            max-width: 400px;
+            background: white;
+            padding: 40px 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.4);
+            text-align: center;
+            z-index: 2;
+            border: 2px solid #ffe4e1;
+        }
+
+        .poem-text {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #5d5d5d;
+            margin: 0;
+        }
+
+        /* Foto Melayang */
+        .photo {
+            position: absolute;
+            width: clamp(140px, 35vw, 200px);
+            aspect-ratio: 1/1;
+            border: 6px solid white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-radius: 15px;
+            object-fit: cover;
+            cursor: grab;
+            z-index: 10;
+            touch-action: none;
+            animation: floating 6s infinite ease-in-out alternate;
+        }
+
+        @keyframes floating {
+            0% { transform: translate(0, 0) rotate(var(--r)); }
+            50% { transform: translate(15px, -25px) rotate(calc(var(--r) + 5deg)); }
+            100% { transform: translate(-10px, 10px) rotate(calc(var(--r) - 5deg)); }
+        }
+
+        .photo:active {
+            cursor: grabbing;
+            animation-play-state: paused;
+            z-index: 100;
+        }
+
+        /* Partikel Hati saat Drag */
+        .drag-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            font-size: 20px;
+            animation: popOut 0.6s ease-out forwards;
+        }
+
+        @keyframes popOut {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(1.5) translateY(-50px); opacity: 0; }
+        }
+
+        /* Tombol Mute Mungil di Pojok */
+        #mute-btn {
+            position: fixed;
+            bottom: 20px; right: 20px;
+            z-index: 1000;
+            background: white;
+            border: 1px solid #ffe4e1;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Halaman Penyambut -->
+    <div id="welcome-screen">
+        <h2 style="font-family: 'Playfair Display', serif; font-style: italic; color: #8e735b; margin-bottom: 20px;">Untuk Kekasihku</h2>
+        <button class="welcome-btn" onclick="startEverything()">Buka Surat ❤️</button>
+    </div>
+
+    <!-- Elemen Audio (Ganti lagu.mp3 dengan file musikmu) -->
+    <audio id="background-music" src="musicsayang.mp3" loop></audio>
+
+    <div id="bg-hearts"></div>
+
+    <div class="poem-card">
+        <p class="poem-text">
+            "Kekasih, di tengah angka dollar yang fantastis, aku memilih untuk tetap membumi. Idealisme mungkin mahal, tapi cintaku padamu adalah hal paling realistis yang aku miliki saat ini dan kupastikan engkau akan menjadi yang pertama dan terkahir"
+        </p>
+    </div>
+
+    <!-- Foto-foto melayang -->
+    <img src="sayang1.jpg" class="photo" style="top: 15%; left: 10%; --r: -5deg; animation-delay: 0s;">
+    <img src="sayang2.jpg" class="photo" style="top: 10%; left: 60%; --r: 8deg; animation-delay: -1s;">
+    <img src="sayang3.jpg" class="photo" style="top: 60%; left: 5%; --r: -10deg; animation-delay: -2s;">
+    <img src="sayang4.jpg" class="photo" style="top: 65%; left: 55%; --r: 5deg; animation-delay: -3s;">
+    <img src="sayang5.jpg" class="photo" style="top: 35%; left: 30%; --r: -3deg; animation-delay: -4s;">
+
+    <button id="mute-btn" onclick="toggleMute()" style="display: none;">🎵</button>
+
+    <script>
+        const music = document.getElementById('background-music');
+
+        // Fungsi saat tombol "Buka Surat" diklik
+        function startEverything() {
+            // 1. Putar Musik Otomatis (Lolos sensor browser karena dipicu oleh klik tombol)
+            music.play().catch(error => console.log("Autoplay dicegah browser:", error));
+            
+            // 2. Sembunyikan halaman penyambut dengan efek memudar
+            const welcome = document.getElementById('welcome-screen');
+            welcome.style.opacity = '0';
+            setTimeout(() => {
+                welcome.style.visibility = 'hidden';
+                document.getElementById('mute-btn').style.display = 'block';
+            }, 800);
+
+            // 3. Mulai jalankan efek hujan hati di background
+            setInterval(createBgHeart, 400);
+        }
+
+        function toggleMute() {
+            const btn = document.getElementById('mute-btn');
+            if (music.muted) {
+                music.muted = false;
+                btn.innerHTML = '🎵';
+            } else {
+                music.muted = true;
+                btn.innerHTML = '🔇';
+            }
+        }
+
+        // --- Logika Hujan Hati ---
+        function createBgHeart() {
+            const h = document.createElement('div');
+            h.classList.add('bg-heart');
+            h.innerHTML = '❤️';
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.fontSize = Math.random() * 20 + 10 + 'px';
+            h.style.animationDuration = Math.random() * 3 + 4 + 's';
+            document.getElementById('bg-hearts').appendChild(h);
+            setTimeout(() => h.remove(), 7000);
+        }
+
+        // --- Logika Drag & Drop ---
+        const photos = document.querySelectorAll('.photo');
+        let activePhoto = null;
+        let startX, startY, initialLeft, initialTop;
+
+        photos.forEach(photo => {
+            const onStart = (e) => {
+                activePhoto = photo;
+                const point = e.touches ? e.touches[0] : e;
+                
+                startX = point.clientX;
+                startY = point.clientY;
+                
+                initialLeft = photo.offsetLeft;
+                initialTop = photo.offsetTop;
+
+                photo.style.animation = 'none';
+                createDragHeart(point.clientX, point.clientY);
+            };
+
+            photo.addEventListener('mousedown', onStart);
+            photo.addEventListener('touchstart', onStart);
+        });
+
+        const onMove = (e) => {
+            if (!activePhoto) return;
+            const point = e.touches ? e.touches[0] : e;
+            
+            const dx = point.clientX - startX;
+            const dy = point.clientY - startY;
+            
+            activePhoto.style.left = (initialLeft + dx) + 'px';
+            activePhoto.style.top = (initialTop + dy) + 'px';
+
+            if (Math.random() > 0.8) {
+                createDragHeart(point.clientX, point.clientY);
+            }
+        };
+
+        const onEnd = () => {
+            if (activePhoto) {
+                activePhoto.style.animation = 'floating 6s infinite ease-in-out alternate';
+            }
+            activePhoto = null;
+        };
+
+        document.addEventListener('mousemove', onMove);
+        document.addEventListener('touchmove', onMove, { passive: false });
+        document.addEventListener('mouseup', onEnd);
+        document.addEventListener('touchend', onEnd);
+
+        function createDragHeart(x, y) {
+            const heart = document.createElement('div');
+            heart.classList.add('drag-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 600);
+        }
+    </script>
+</body>
+</html>

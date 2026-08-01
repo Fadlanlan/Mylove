@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>A Special Place For You ❤️</title>
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@1,500&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary-color: #ff4d6d;
             --secondary-color: #ffb3c1;
             --bg-gradient: linear-gradient(135deg, #0d1b2a 0%, #1b263b 50%, #415a77 100%);
-            --glass-bg: rgba(255, 255, 255, 0.1);
-            --glass-border: rgba(255, 255, 255, 0.2);
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.18);
         }
 
         * {
@@ -30,7 +30,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 20px 0;
+            padding: 40px 0;
         }
 
         /* Container Glassmorphism Utama */
@@ -70,7 +70,35 @@
             color: #e0e1dd;
         }
 
-        /* Galeri Foto Modern dengan Efek Hover */
+        /* Bagian Puisi Estetik */
+        .poem-card {
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px dashed var(--glass-border);
+            border-radius: 20px;
+            padding: 25px 20px;
+            margin-bottom: 35px;
+            text-align: center;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.2);
+        }
+
+        .poem-text {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 0.98rem;
+            line-height: 1.8;
+            color: #f1f2f6;
+        }
+
+        .poem-author {
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: var(--secondary-color);
+            letter-spacing: 1px;
+            font-family: 'Poppins', sans-serif;
+            font-style: normal;
+        }
+
+        /* Galeri Foto Modern */
         .photo-gallery {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -126,20 +154,46 @@
             box-shadow: 0 15px 35px rgba(255, 77, 109, 0.8);
         }
 
-        .btn-claim::after {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: rgba(255, 255, 255, 0.2);
-            transform: rotate(45deg);
-            transition: 0.5s;
+        /* Widget Pemutar Musik Melayang (Floating Music Player) */
+        .music-player-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 99;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
         }
 
-        .btn-claim:hover::after {
-            left: 100%;
+        .music-btn {
+            background: var(--primary-color);
+            border: none;
+            color: white;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1rem;
+            transition: transform 0.2s;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .music-info {
+            font-size: 0.8rem;
+            color: #fff;
+            text-align: left;
         }
 
         /* Pop-up Modal Lokasi Hadiah */
@@ -168,7 +222,6 @@
         .modal-box {
             background: rgba(255, 255, 255, 0.15);
             backdrop-filter: blur(25px);
-            -webkit-backdrop-filter: blur(25px);
             border: 1px solid rgba(255, 255, 255, 0.3);
             border-radius: 25px;
             padding: 40px 30px;
@@ -213,10 +266,9 @@
         .btn-maps:hover {
             background: #26af5f;
             transform: translateY(-3px) scale(1.03);
-            box-shadow: 0 15px 25px rgba(46, 213, 115, 0.6);
         }
 
-        /* Animasi Hati Beterbangan (Background) */
+        /* Animasi Hati Background */
         .heart {
             position: fixed;
             color: var(--primary-color);
@@ -228,25 +280,39 @@
         }
 
         @keyframes floatUp {
-            0% {
-                transform: translateY(100vh) scale(0) rotate(0deg);
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(-10vh) scale(1.5) rotate(360deg);
-                opacity: 0;
-            }
+            0% { transform: translateY(100vh) scale(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5) rotate(360deg); opacity: 0; }
         }
     </style>
 </head>
 <body>
+
+    <!-- Widget Pemutar Musik -->
+    <div class="music-player-widget">
+        <button class="music-btn" id="music-btn">▶</button>
+        <div class="music-info">
+            <div style="font-weight: 600;" id="music-title">Lagu Romantis</div>
+            <div style="opacity: 0.7; font-size: 0.7rem;">Klik untuk Putar 🎵</div>
+        </div>
+        <!-- Ganti URL src musik di bawah ini jika punya link mp3 sendiri -->
+        <audio id="bg-music" src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=romantic-piano-112199.mp3" loop></audio>
+    </div>
 
     <!-- Container Utama -->
     <div class="container">
         <h1>Terima Kasih Sudah Ada ❤️</h1>
         <p class="subtitle">Setiap momen bersamamu adalah kenangan manis yang tak ternilai.</p>
 
-        <!-- Galeri Foto (Ganti URL gambar di bawah dengan foto kamu & pasangannya) -->
+        <!-- Bagian Puisi dari Gambar -->
+        <div class="poem-card">
+            <p class="poem-text">
+                "Aku tidak pernah berniat jatuh cinta kepada siapa pun di atas tanah yang ditumbuhi pohon kelapa sawit, di bawah udara yang dipenuhi polusi industri kapitalis, dan di tengah lautan yang dikotori limbah plastik. Bagiku, bertahan agar tetap waras di tengah entropi kekacauan dunia saja sudah terasa cukup.<br><br>
+                Hingga pada suatu hari Jumat, bumi memperkenalkan kehadiranmu kepada semesta. Satu senyum sederhana yang perlahan mengubah cara pandangku terhadap dunia, menyadarkan bahwa di tengah hancurnya peradaban, ternyata masih hidup seorang gadis paling mempesona di dalamnya. Dan sejak hari itu, aku hanya ingin hidup dan membangkai bersamamu."
+            </p>
+            <div class="poem-author">ig: @idanpapa</div>
+        </div>
+
+        <!-- Galeri Foto -->
         <div class="photo-gallery">
             <div class="photo-card">
                 <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=600" alt="Foto 1">
@@ -259,37 +325,59 @@
             </div>
         </div>
 
-        <!-- Tombol Klaim Hadiah Utama -->
+        <!-- Tombol Klaim Hadiah -->
         <button class="btn-claim" id="btn-claim">✨ Klaim Hadiah ✨</button>
     </div>
 
-    <!-- Pop-up Modal Saat Tombol Ditekan -->
+    <!-- Modal Pop-up -->
     <div class="modal-overlay" id="modal-overlay">
         <div class="modal-box">
             <h2>Ambil Hadiah di Sini! 🎁</h2>
             <p>Ada kejutan kecil yang sudah disiapkan khusus untukmu. Klik tombol hijau di bawah untuk melihat titik lokasinya ya!</p>
             
-            <!-- Tombol Pengarah Ke Google Maps Koordinat -->
-            <!-- Ubah koordinat latitude,longitude (-6.175392,106.827153) sesuai tempat tujuanmu -->
+            <!-- Ubah koordinat latitude,longitude sesuai tempat tujuanmu -->
             <a href="https://www.google.com/maps/search/?api=1&query=-6.175392,106.827153" target="_blank" class="btn-maps" id="btn-maps">
                 📍 Buka Titik Lokasi Maps
             </a>
         </div>
     </div>
 
-    <!-- Confetti JS untuk Efek Perayaan saat Klaim -->
+    <!-- Confetti JS -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
     <script>
-        // 1. Logika Pop-up Modal & Efek Confetti
+        // 1. Pengaturan Pemutar Musik
+        const musicBtn = document.getElementById('music-btn');
+        const bgMusic = document.getElementById('bg-music');
+        let isPlaying = false;
+
+        musicBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicBtn.innerText = '▶';
+            } else {
+                bgMusic.play();
+                musicBtn.innerText = '❚❚';
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // Auto-play musik saat user pertama kali mengklik layar mana saja
+        document.body.addEventListener('click', () => {
+            if (!isPlaying) {
+                bgMusic.play().then(() => {
+                    isPlaying = true;
+                    musicBtn.innerText = '❚❚';
+                }).catch(() => {});
+            }
+        }, { once: true });
+
+        // 2. Logika Pop-up Modal & Confetti
         const btnClaim = document.getElementById('btn-claim');
         const modalOverlay = document.getElementById('modal-overlay');
 
         btnClaim.addEventListener('click', () => {
-            // Tampilkan Modal
             modalOverlay.classList.add('active');
-
-            // Jalankan Efek Confetti (Kertas Kembang Api)
             confetti({
                 particleCount: 100,
                 spread: 70,
@@ -297,36 +385,29 @@
             });
         });
 
-        // Tutup Modal jika area luar kotak diklik
         modalOverlay.addEventListener('click', (e) => {
             if (e.target === modalOverlay) {
                 modalOverlay.classList.remove('active');
             }
         });
 
-        // 2. Animasi Hati Melayang di Background
+        // 3. Animasi Hati Beterbangan
         function createHeart() {
             const heart = document.createElement('div');
             heart.classList.add('heart');
             
-            // Variasi simbol hati/bunga
             const symbols = ['❤️', '💖', '🌸', '✨', '💕'];
             heart.innerText = symbols[Math.floor(Math.random() * symbols.length)];
             
-            // Posisi & Ukuran Acak
             heart.style.left = Math.random() * 100 + 'vw';
-            heart.style.animationDuration = Math.random() * 3 + 3 + 's'; // 3-6 detik
-            heart.style.fontSize = Math.random() * 15 + 15 + 'px'; // 15-30px
+            heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+            heart.style.fontSize = Math.random() * 15 + 15 + 'px';
             
             document.body.appendChild(heart);
 
-            // Hapus elemen setelah animasi selesai agar ringan
-            setTimeout(() => {
-                heart.remove();
-            }, 6000);
+            setTimeout(() => { heart.remove(); }, 6000);
         }
 
-        // Jalankan pembuatan hati secara berkala
         setInterval(createHeart, 300);
     </script>
 </body>
